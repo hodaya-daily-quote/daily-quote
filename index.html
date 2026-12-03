@@ -1,0 +1,28 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>המסר היומי שלי</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1f2a44">
+
+<style>
+body{margin:0;font-family:"Assistant","Heebo",Arial,sans-serif;background:#121826;color:#fff;text-align:center}
+#wrap{max-width:480px;margin:0 auto;padding:12px}
+canvas{width:100%;border-radius:18px;box-shadow:0 6px 24px #0008;display:block;background:#222}
+button,input{font-size:17px;padding:10px 16px;border-radius:12px;border:0;margin:5px;font-family:inherit}
+button{background:#f2b84b;color:#222;font-weight:700}
+.row{background:#1f2a44;border-radius:14px;padding:10px;margin-top:12px}
+small{opacity:.8;display:block;margin-top:6px;line-height:1.5}
+a{color:#f2b84b}
+</style></head><body><div id="wrap">
+<h2>המסר היומי שלי ✨</h2>
+<canvas id="c" width="1080" height="1350"></canvas>
+<button id="next">מסר נוסף</button><button id="save">שמירת התמונה</button><button id="share">שיתוף</button>
+<small id="src"></small>
+<div class="row">
+<div>שעת התזכורת היומית: <input type="time" id="time" value="08:00"></div>
+<button id="ics">הוספה ליומן (תזכורת יומית)</button><button id="on">התראה מהאפליקציה</button>
+<small id="status"></small>
+<small>הדרך האמינה באנדרואיד: ללחוץ "הוספה ליומן", לפתוח את הקובץ ולאשר. כל יום בשעה שנבחרה תקפוץ תזכורת, ובלחיצה עליה נפתח הכרטיס של היום. ההתראה מהאפליקציה עובדת רק כשהאפליקציה פתוחה או מותקנת, ולכן היומן הוא העיקר.</small>
+</div>
+<small><a href="#" id="cr">קרדיטים לתמונות</a></small><div id="crl" hidden style="text-align:right;font-size:13px;line-height:1.6"></div>
+</div>
+<script src="quotes.js"></script><script src="app.js"></script></body></html>
