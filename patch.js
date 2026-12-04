@@ -23,3 +23,6 @@ function bg(i){if(!imgs[i]){const m=new Image();m.crossOrigin='anonymous';m.onlo
 if(document.fonts&&document.fonts.load){document.fonts.load('40px "Gveret Levin"','אבג').then(function(){draw()},function(){draw()})}
 [300,1000,2500,5000].forEach(function(ms){setTimeout(function(){draw()},ms)});
 draw();
+
+/* mood buttons: emoji only, word kept as aria-label */
+(function(){function f(){document.querySelectorAll('#moods button').forEach(function(b){if(b.dataset.eo)return;var t=b.textContent.trim(),i=t.indexOf(' ');if(i<1)return;b.setAttribute('aria-label',t.slice(i+1));b.title=t.slice(i+1);b.textContent=t.slice(0,i);b.dataset.eo='1'})}new MutationObserver(f).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener('DOMContentLoaded',f);f()})();
