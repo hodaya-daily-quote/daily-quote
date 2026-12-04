@@ -19,5 +19,8 @@ function draw(){const q=QUOTES[idx],im=bg(q.img);
  if(logoOk){const lw=330,lh=lw*logo.height/logo.width,lx=30,ly=H-lh-30;x.save();x.beginPath();x.roundRect(lx,ly,lw,lh,22);x.clip();x.drawImage(logo,lx,ly,lw,lh);x.restore()}
  const c=CREDITS.find(c=>c.i===q.img);if(c){x.font=`400 20px ${FONT}`;x.fillStyle="rgba(255,255,255,.75)";x.textAlign="right";x.direction='ltr';x.fillText("Photo: "+c.artist+" · "+c.lic+" · Wikimedia Commons",W-30,H-24);x.textAlign="center"}
  document.getElementById('src').innerHTML='מקור: <a href="'+q.u+'" target="_blank" rel="noopener">'+q.b+'</a>'}
-if(document.fonts&&document.fonts.load){document.fonts.load('40px "Gveret Levin"','אבג').then(draw,draw);setTimeout(draw,1500)}
+for(var k in imgs){imgs[k].onload=null;delete imgs[k]}
+function bg(i){if(!imgs[i]){const m=new Image();m.crossOrigin='anonymous';m.onload=function(){draw()};m.src=CREDITS.find(c=>c.i===i).url;imgs[i]=m}return imgs[i]}
+if(document.fonts&&document.fonts.load){document.fonts.load('40px "Gveret Levin"','אבג').then(function(){draw()},function(){draw()})}
+[300,1000,2500,5000].forEach(function(ms){setTimeout(function(){draw()},ms)});
 draw();
