@@ -18,8 +18,8 @@ draw=function(){
  var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"rgba(40,22,36,.42)");g.addColorStop(.5,"rgba(40,22,36,.58)");g.addColorStop(1,"rgba(40,22,36,.66)");x.fillStyle=g;x.fillRect(0,0,W,H);
  x.textAlign="center";x.shadowColor="rgba(0,0,0,.7)";x.shadowBlur=14;x.direction='rtl';
  x.fillStyle="#f2b84b";x.font='400 58px '+HF;x.fillText(c.title,W/2,170);
- var A=block(c.text,'rtl',700,70,40,760);
- var total=A.L.length*A.fs*1.35;var y=Math.max(300,(H-total)/2+A.fs*.6);
+ var sty=c.kind==='story';var A=sty?block(c.text,'rtl',700,44,24,900):block(c.text,'rtl',700,70,40,760);
+ var total=A.L.length*A.fs*1.35;var y=sty?250:Math.max(300,(H-total)/2+A.fs*.6);
  x.fillStyle="#fff";x.font='400 '+(A.fs+6)+'px '+HF;x.direction='rtl';
  A.L.forEach(function(l){x.fillText(l,W/2,y);y+=A.fs*1.35});
  x.shadowBlur=0;
@@ -38,6 +38,7 @@ st.textContent='button{background:transparent url("data:image/svg+xml,%3Csvg%20x
 document.head.appendChild(st);
 var panel=document.createElement('div');panel.id='gim';
 panel.innerHTML='<h3>✉️ המסר שלי להיום</h3><button id="gift">לחצו לפתיחת המסר שלכם להיום</button>'+
+'<button id="story" style="width:100%;margin-top:8px">📖 סיפור קצר</button>'+
 '<h3 style="margin-top:14px">איך את/ה מרגיש/ה עכשיו?</h3><div id="moods"></div>';
 var h2=document.querySelector('h2');h2.parentNode.insertBefore(panel,h2.nextSibling);
 var ml=$('moods');
@@ -50,6 +51,7 @@ function openDaily(){
  clearChips();draw();
 }
 $('gift').onclick=function(){var b=$('gift');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');setTimeout(function(){openDaily();b.textContent='המסר שלי להיום (לחצו שוב לצפייה)';$('c').scrollIntoView({behavior:'smooth',block:'center'})},500)};
+var stN=0;$('story').onclick=function(){var s=STORIES[stN%STORIES.length];stN++;window.CUSTOM={title:s.t,text:s.m,img:pickImg('s'+s.t+stN),note:'סיפור קצר. לחצו שוב לסיפור נוסף.',kind:'story'};clearChips();draw();$('c').scrollIntoView({behavior:'smooth',block:'center'})};
 var moodN={};
 function showMood(i){
  var m=MOODS[i],n=moodN[i]=(moodN[i]===undefined?(hash(seed()+today()+i)%m.m.length):(moodN[i]+1)%m.m.length);
