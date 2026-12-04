@@ -55,7 +55,7 @@ var stN=0;$('story').onclick=function(){var s=STORIES[stN%STORIES.length];stN++;
 var moodN={};
 function showMood(i){
  var m=MOODS[i],n=moodN[i]=(moodN[i]===undefined?(hash(seed()+today()+i)%m.m.length):(moodN[i]+1)%m.m.length);
- window.CUSTOM={title:m.t,text:m.m[n],img:pickImg('m'+i+'-'+n),note:'לחצו שוב על אותו מצב רוח לעוד מסר.',kind:'mood'};
+ window.CUSTOM={title:m.e,text:m.m[n],img:pickImg('m'+i+'-'+n),note:'לחצו שוב על אותו מצב רוח לעוד מסר.',kind:'mood'};
  clearChips();$('mood'+i).classList.add('on');draw();$('c').scrollIntoView({behavior:'smooth',block:'center'})}
 /* "more" and keep existing buttons working */
 var oldNext=$('next').onclick;
